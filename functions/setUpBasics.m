@@ -6,7 +6,10 @@
 function setUpBasics()
 
 tbpath = fileparts(which('cluster_transfer_toolbox_path_init.m'));
-if exist(fullfile(tbpath,'functions','matlab-ssh/README.md'), 'file')
+% Test for the directory, not for README.md: the repository ships
+% README.MD, so on a case-sensitive file system the check failed
+% and the library was downloaded again on every call.
+if exist(fullfile(tbpath,'functions','matlab-ssh'), 'dir')
   return % files already existing
 end
 fprintf('ssh2 library does not exist locally. Download from github.\n');
