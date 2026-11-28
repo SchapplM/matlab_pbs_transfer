@@ -29,7 +29,7 @@ if ~isfield(bs, 'scheduler')
 elseif ~strcmp(bs.scheduler, 'PBS') && ~strcmp(bs.scheduler, 'SLURM')
   error('Case %s not defined for batch setting "scheduler"', bs.scheduler);
 end
-if nargin < 3
+if nargin < 4
   startsettings_in = struct();
 end
 
@@ -48,7 +48,7 @@ end
 % Example:
 % -W depend=afterok:7546567 (PBS)
 % --dependency=afternotok:207990 (SLURM)
-if nargin >= 3 && ~isempty(fields((startsettings_in)))
+if nargin >= 4 && ~isempty(fields((startsettings_in)))
   if strcmp(bs.scheduler, 'PBS')
     dependstr = '-W depend=';
   else % SLURM
