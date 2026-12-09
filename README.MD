@@ -1,4 +1,4 @@
-# Run Matlab Scripts on a PBS Computing Cluster
+# Run Matlab Scripts on a PBS or SLURM Computing Cluster
 
 This program enables you to perform large/computationally intensive jobs on a PBS (Portable Batch System) or SLURM (Simple Linux Utility for Resource Management) Computing Cluster directly out of Matlab. Some cluster providers do not support the Matlab integration of the MATLAB Parallel Server (formally Distributed Computing Server), e.g. due to license costs.
 
@@ -18,9 +18,13 @@ Moritz Schappler, moritz.schappler@imes.uni-hannover.de, 2020-09
 6. The start and finish of your calculations will be communicated to you by e-mail, if supported by your cluster provider.
 7. After completing the calculations, you can download your results by executing `jobDownload.m` and entering your JobID.
 
+### Working principle
+
+`jobStart.m` compresses the upload folder, copies it to the cluster via ssh, creates the batch file from the template for the chosen scheduler (`templateFiles/batchJob_SLURM.sh.template` or `templateFiles/batchJob_PBS.sh.template`) and submits it. Every job gets its own folder `upload<timestamp>` on the cluster, which also contains the log file of the job.
+
 ### Integration of the cluster support into Matlab toolchains
 
-Starting cluster jobs via `jobStart` can be included in other Matlab programs. The interface description can be obtained from the file header.
+Starting cluster jobs via `jobStart` can be included in other Matlab programs. The interface description can be obtained from the file header. Dependencies between jobs (e.g. `afterok`, `afterany`) are given as the second argument.
 
 ### Hints:
 
